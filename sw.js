@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taahodat-final-v1';
+const CACHE_NAME = 'taahodat-final-v100';
 
 // äßÊÝí ÈÊÎÒíä ÇáÕÝÍÉ ÇáÑÆíÓíÉ æÇáãáÝÇÊ ÇáÃÓÇÓíÉ ÝÞØ
 const ASSETS = [
