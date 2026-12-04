@@ -39,7 +39,28 @@
             --radius-sm: 10px;
             --radius-xs: 8px;
         }
+html, body {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background-color: #f1f5f9 !important; /* لون الخلفية ليملأ الشاشة */
+    }
 
+    #app {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    main {
+      padding: 10px 10px 100px 10px !important; /* تقليل الهوامش الداخلية */
+    }
+
+    .page {
+      margin: 0 !important;
+      width: 100% !important;
+    }
         [data-theme="dark"] {
             --primary: #3b82f6;
             --primary-dark: #1e40af;
