@@ -73,7 +73,7 @@
             padding: 0;
             background: var(--bg);
             color: var(--text);
-            max-width: 720px;
+            max-width: 100%;
             margin: 0 auto;
             padding-bottom: 90px;
             transition: background 0.2s, color 0.2s;
@@ -209,7 +209,7 @@
             padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
             z-index: 100;
             box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
-            max-width: 720px;
+            max-width: 100px;
             margin: 0 auto;
         }
 
@@ -721,31 +721,7 @@
             }
 
         /* ====== Responsive ====== */
-        @media (min-width: 640px) {
-            .bottom-nav {
-                display: none;
-            }
-
-            .tabs {
-                display: flex;
-            }
-
-            main {
-                padding: 18px;
-            }
-
-            .kpi-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .page {
-                padding: 24px;
-            }
-
-            body {
-                padding-bottom: 0;
-            }
-        }
+       
         .btn-primary {
             padding: 12px;
             background: var(--primary);
