@@ -61,25 +61,23 @@
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
             --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4);
         }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+      /* ... */
+    }
 
-        body {
-            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: var(--bg);
-            color: var(--text);
-            max-width: 100%;
-            margin: 0 auto;
-            padding-bottom: 90px;
-            transition: background 0.2s, color 0.2s;
-            min-height: 100vh;
-        }
-
+    main { padding: 10px; } /* تقليل المسافات الداخلية */
+    .page { padding: 14px; border-radius: 10px; } /* تصغير الحواف */
+        
         /* ====== الهيدر ====== */
         .app-header {
             background: var(--card);
