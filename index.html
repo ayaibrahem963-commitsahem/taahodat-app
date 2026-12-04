@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1e40af">
+    <title>حسن عيد </title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="تعهدات">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --input-bg: #f8fafc;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --radius-xs: 8px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --primary-light: #60a5fa;
+            --primary-bg: #1e3a8a;
+            --success: #4ade80;
+            --success-bg: #14532d;
+            --danger: #f87171;
+            --danger-bg: #7f1d1d;
+            --warning: #fbbf24;
+            --warning-bg: #78350f;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            max-width: 720px;
+            margin: 0 auto;
+            padding-bottom: 90px;
+            transition: background 0.2s, color 0.2s;
+            min-height: 100vh;
+        }
+
+        /* ====== الهيدر ====== */
+        .app-header {
+            background: var(--card);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 10px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .logo-container {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--primary-bg);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+            .logo-container:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+            }
+
+            .logo-container:active {
+                transform: scale(0.95);
+            }
+
+            .logo-container img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        #logo-placeholder {
+            font-size: 22px;
+        }
+
+        .app-header h1 {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+            .theme-toggle:active {
+                transform: scale(0.92);
+            }
+
+        /* ====== التنقل العلوي ====== */
+        .tabs {
+            display: flex;
+            padding: 10px 14px 0;
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+            .tabs button {
+                flex: 1;
+                padding: 10px 12px;
+                border: 1px solid var(--border);
+                background: var(--card);
+                border-radius: var(--radius-xs);
+                cursor: pointer;
+                font-size: 13px;
+                font-family: inherit;
+                font-weight: 600;
+                color: var(--text-muted);
+                white-space: nowrap;
+                transition: all 0.15s;
+            }
+
+                .tabs button.active {
+                    background: var(--primary);
+                    color: #fff;
+                    border-color: var(--primary);
+                    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+                }
+
+        /* ====== التنقل السفلي ====== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+            z-index: 100;
+            box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+            .bottom-nav button {
+                background: transparent;
+                border: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                padding: 6px 10px;
+                cursor: pointer;
+                font-family: inherit;
+                color: var(--text-muted);
+                font-size: 10px;
+                font-weight: 600;
+                transition: color 0.15s;
+                border-radius: 10px;
+                min-width: 60px;
+            }
+
+                .bottom-nav button svg {
+                    width: 22px;
+                    height: 22px;
+                    stroke: currentColor;
+                    fill: none;
+                    stroke-width: 2;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                }
+
+                .bottom-nav button.active {
+                    color: var(--primary);
+                    background: var(--primary-bg);
+                }
+
+        /* ====== المحتوى ====== */
+        main {
+            padding: 14px;
+        }
+
+        .page {
+            background: var(--card);
+            padding: 18px;
+            border-radius: var(--radius);
+            min-height: 300px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 18px;
+            margin: 0 0 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 15px;
+            margin: 22px 0 10px;
+            font-weight: 700;
+        }
+
+        /* ====== النماذج ====== */
+        .form-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--input-bg);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+            .form-box input,
+            .form-box select {
+                padding: 12px 14px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-xs);
+                font-size: 14px;
+                font-family: inherit;
+                background: var(--card);
+                color: var(--text);
+                width: 100%;
+                transition: border-color 0.15s, box-shadow 0.15s;
+            }
+
+                .form-box input:focus,
+                .form-box select:focus {
+                    outline: none;
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+                }
+
+            .form-box button {
+                padding: 12px;
+                background: var(--primary);
+                color: #fff;
+                border: none;
+                border-radius: var(--radius-xs);
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 700;
+                font-family: inherit;
+                transition: background 0.15s, transform 0.1s;
+            }
+
+                .form-box button:hover {
+                    background: var(--primary-dark);
+                }
+
+                .form-box button:active {
+                    transform: scale(0.98);
+                }
+
+        /* ====== القوائم ====== */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            background: var(--input-bg);
+            border-radius: var(--radius-xs);
+            margin-bottom: 10px;
+            gap: 10px;
+            border: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+            .item:hover {
+                background: var(--primary-bg);
+            }
+
+            .item > div {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .item strong {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 3px;
+                font-weight: 700;
+            }
+
+            .item small {
+                color: var(--text-muted);
+                font-size: 12px;
+                display: block;
+            }
+
+            .item .del {
+                background: transparent;
+                border: 1px solid var(--danger-bg);
+                color: var(--danger);
+                cursor: pointer;
+                font-size: 16px;
+                padding: 6px 10px;
+                border-radius: var(--radius-xs);
+                flex-shrink: 0;
+                transition: background 0.15s;
+            }
+
+                .item .del:hover {
+                    background: var(--danger-bg);
+                }
+
+        .empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+            .empty::before {
+                content: '📭';
+                display: block;
+                font-size: 32px;
+                margin-bottom: 8px;
+                opacity: 0.5;
+            }
+
+        /* ====== الفلتر ====== */
+        .filter-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+            padding: 12px;
+            background: var(--input-bg);
+            border-radius: var(--radius-xs);
+            border: 1px solid var(--border);
+        }
+
+            .filter-box label {
+                font-size: 13px;
+                color: var(--text-muted);
+                white-space: nowrap;
+                font-weight: 600;
+            }
+
+            .filter-box input {
+                flex: 1;
+                padding: 8px 12px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                font-size: 13px;
+                font-family: inherit;
+                background: var(--card);
+                color: var(--text);
+            }
+
+        /* ====== الملخص ====== */
+        .summary-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+            .summary-box > div {
+                flex: 1;
+                min-width: 75px;
+                background: var(--primary-bg);
+                padding: 12px 8px;
+                border-radius: var(--radius-xs);
+                text-align: center;
+                border: 1px solid rgba(30, 64, 175, 0.15);
+            }
+
+            .summary-box span {
+                display: block;
+                font-size: 11px;
+                color: var(--text-muted);
+                margin-bottom: 4px;
+                font-weight: 600;
+            }
+
+            .summary-box strong {
+                display: block;
+                font-size: 16px;
+                color: var(--primary);
+                font-weight: 800;
+            }
+
+        /* ====== الشارات ====== */
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin: 0 4px;
+            font-weight: 600;
+        }
+
+        /* ====== صفوف الدوام ====== */
+        .att-row {
+            background: var(--input-bg);
+            border-radius: var(--radius-xs);
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.15s;
+        }
+
+            .att-row:has(.att-btn.active) {
+                border-color: var(--primary);
+                background: var(--primary-bg);
+            }
+
+        .att-info {
+            margin-bottom: 10px;
+        }
+
+            .att-info strong {
+                display: block;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            .att-info small {
+                color: var(--text-muted);
+                font-size: 12px;
+            }
+
+        .att-buttons {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .att-btn {
+            flex: 1;
+            min-width: 65px;
+            padding: 10px 8px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            border-radius: var(--radius-xs);
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+
+            .att-btn:hover {
+                border-color: var(--primary);
+            }
+
+            .att-btn.active {
+                background: var(--primary);
+                color: #fff;
+                border-color: var(--primary);
+                font-weight: 700;
+                box-shadow: 0 4px 10px rgba(30, 64, 175, 0.25);
+            }
+
+            .att-btn.clear {
+                background: var(--danger-bg);
+                color: var(--danger);
+                border-color: transparent;
+            }
+
+                .att-btn.clear:hover {
+                    background: var(--danger);
+                    color: #fff;
+                }
+
+        .att-extra {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .ot-input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--card);
+            color: var(--text);
+        }
+
+            .ot-input:focus {
+                outline: none;
+                border-color: var(--primary);
+            }
+
+        .wage {
+            background: var(--success-bg);
+            color: var(--success);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* ====== بطاقات KPI ====== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(30, 64, 175, 0.15);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        [data-theme="dark"] .kpi-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-card span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .kpi-card strong {
+            display: block;
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        /* ====== أرباح المشاريع ====== */
+        .project-profit {
+            background: var(--input-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.15s;
+        }
+
+            .project-profit:hover {
+                box-shadow: var(--shadow);
+            }
+
+        .pp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+            .pp-head strong {
+                font-size: 15px;
+                color: var(--text);
+                font-weight: 700;
+            }
+
+        .pp-profit {
+            font-size: 14px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+            .pp-profit.positive {
+                color: var(--success);
+                background: var(--success-bg);
+            }
+
+            .pp-profit.negative {
+                color: var(--danger);
+                background: var(--danger-bg);
+            }
+
+        .pp-details {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+            .pp-details small {
+                color: var(--text-muted);
+                font-size: 12px;
+                background: var(--card);
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-weight: 600;
+                border: 1px solid var(--border);
+            }
+
+        .pp-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .pp-bar-fill {
+            height: 100%;
+            transition: width 0.4s ease-out;
+            border-radius: 4px;
+        }
+
+            .pp-bar-fill.positive {
+                background: linear-gradient(90deg, #1e40af 0%, #3b82f6 100%);
+            }
+
+            .pp-bar-fill.negative {
+                background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+            }
+
+        /* ====== Responsive ====== */
+        @media (min-width: 640px) {
+            .bottom-nav {
+                display: none;
+            }
+
+            .tabs {
+                display: flex;
+            }
+
+            main {
+                padding: 18px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .page {
+                padding: 24px;
+            }
+
+            body {
+                padding-bottom: 0;
+            }
+        }
+        .btn-primary {
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-xs);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            width: 100%;
+            transition: background 0.15s;
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-dark);
+            }
+
+        label .btn-primary {
+            transition: background 0.15s;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-brand">
+            <label for="logo-input" class="logo-container" id="logo-container" title="اضغط لتغيير الشعار" style="cursor:pointer;">
+                <img id="company-logo" src="logo.jpg" alt="شعار الشركة" onerror="this.style.display='none';document.getElementById('logo-placeholder').style.display='block';">
+                <span id="logo-placeholder" style="display:none;">🏢</span>
+            </label>
+            <h1 id="company-name">حسن عيد</h1>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">🌙</button>
+    </header>
+
+    <input type="file" id="logo-input" accept="photo_2026-12-03_20-12-45.jpg" style="position:absolute;left:-9999px;" onchange="handleLogoUpload(event)">
+
+    <input type="file" id="logo-input" accept="photo_2026-12-03_20-12-45.jpg" style="display:none;" onchange="handleLogoUpload(event)">
+
+    <input type="file" id="logo-input" accept="photo_2026-12-03_20-12-45.jpg" style="display:none;" onchange="handleLogoUpload(event)">
+
+    <nav class="tabs">
+        <button onclick="showPage('dashboard')" data-page="dashboard">الرئيسية</button>
+        <button onclick="showPage('workers')" data-page="workers">العمال</button>
+        <button onclick="showPage('projects')" data-page="projects">المشاريع</button>
+        <button onclick="showPage('expenses')" data-page="expenses">المصاريف</button>
+        <button onclick="showPage('attendance')" data-page="attendance">الدوام</button>
+        <button onclick="showPage('settings')" data-page="settings">الإعدادات</button>
+           
+        
+    </nav>
+
+    <main>
+        <section id="page-dashboard" class="page hidden">
+            <h2>لوحة المعلومات</h2>
+            <div class="kpi-grid" id="today-kpi"></div>
+            <h3>📅 هذا الشهر</h3>
+            <div class="kpi-grid" id="month-kpi"></div>
+            <h3>🏗️ أرباح المشاريع</h3>
+            <div id="projects-profit"></div>
+        </section>
+
+        <section id="page-workers" class="page hidden">
+            <h2>العمال</h2>
+            <div class="form-box">
+                <input type="text" id="w-name" placeholder="اسم العامل" />
+                <input type="text" id="w-prof" placeholder="المهنة (سباك، بناء...)" />
+                <input type="number" id="w-rate" placeholder="الأجر اليومي" min="0" />
+                <button onclick="addWorker()">➕ إضافة عامل</button>
+            </div>
+            <div id="workers-list"></div>
+        </section>
+
+        <section id="page-projects" class="page hidden">
+            <h2>المشاريع</h2>
+            <div class="form-box">
+                <input type="text" id="p-name" placeholder="اسم المشروع" />
+                <input type="text" id="p-client" placeholder="اسم العميل" />
+                <input type="number" id="p-amount" placeholder="قيمة العقد" min="0" />
+                <button onclick="addProject()">➕ إضافة مشروع</button>
+            </div>
+            <div id="projects-list"></div>
+        </section>
+
+        <section id="page-expenses" class="page hidden">
+            <h2>المصاريف</h2>
+            <div class="form-box">
+                <select id="e-project"><option value="">اختر المشروع</option></select>
+                <select id="e-category">
+                    <option value="مواد">مواد</option>
+                    <option value="مواصلات">مواصلات</option>
+                    <option value="وقود">وقود</option>
+                    <option value="أدوات">أدوات</option>
+                    <option value="إيجار">إيجار</option>
+                    <option value="طعام">طعام</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+                <input type="number" id="e-amount" placeholder="المبلغ" min="0" />
+                <input type="date" id="e-date" />
+                <input type="text" id="e-desc" placeholder="الوصف (اختياري)" />
+                <button onclick="addExpense()">➕ إضافة مصروف</button>
+            </div>
+            <div class="filter-box">
+                <label>التاريخ:</label>
+                <input type="date" id="e-filter" onchange="renderExpenses()" />
+            </div>
+            <div id="expenses-summary"></div>
+            <div id="expenses-list"></div>
+        </section>
+
+        <section id="page-attendance" class="page hidden">
+            <h2>تسجيل الدوام</h2>
+            <div class="form-box">
+                <input type="date" id="a-date" onchange="renderAttendance()" />
+                <select id="a-project" onchange="renderAttendance()">
+                    <option value="">اختر المشروع</option>
+                </select>
+            </div>
+            <div id="attendance-summary"></div>
+            <div id="attendance-list"></div>
+        </section>
+        <section id="page-settings" class="page hidden">
+            <h2>⚙️ الإعدادات</h2>
+
+            <h3>📤 تصدير البيانات</h3>
+            <div class="form-box">
+                <button onclick="exportCSV('workers')" class="btn-primary">📊 تصدير العمال (CSV)</button>
+                <button onclick="exportCSV('projects')" class="btn-primary">📊 تصدير المشاريع (CSV)</button>
+                <button onclick="exportCSV('expenses')" class="btn-primary">📊 تصدير المصاريف (CSV)</button>
+                <button onclick="exportCSV('attendance')" class="btn-primary">📊 تصدير الدوام (CSV)</button>
+            </div>
+
+            <h3>💾 النسخ الاحتياطي</h3>
+            <div class="form-box">
+                <button onclick="backupAll()" class="btn-primary">💾 حفظ نسخة احتياطية (JSON)</button>
+                <label style="cursor:pointer;">
+                    <input type="file" accept=".json" onchange="restoreBackup(event)" style="display:none;">
+                    <span class="btn-primary" style="display:block;text-align:center;">📥 استيراد نسخة احتياطية</span>
+                </label>
+            </div>
+
+            <h3>🗑️ منطقة الخطر</h3>
+            <div class="form-box">
+                <button onclick="clearAllData()" style="background:#dc2626;">🗑️ مسح كل البيانات</button>
+            </div>
+
+            <h3>ℹ️ معلومات</h3>
+            <div class="summary-box">
+                <div><span>عدد العمال</span><strong id="info-workers">0</strong></div>
+                <div><span>عدد المشاريع</span><strong id="info-projects">0</strong></div>
+                <div><span>عدد المصاريف</span><strong id="info-expenses">0</strong></div>
+                <div><span>سجلات الدوام</span><strong id="info-attendance">0</strong></div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button onclick="showPage('dashboard')" data-page="dashboard">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+            <span>الرئيسية</span>
+        </button>
+        <button onclick="showPage('workers')" data-page="workers">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            <span>العمال</span>
+        </button>
+        <button onclick="showPage('projects')" data-page="projects">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /><path d="M9 9h.01M9 12h.01M9 15h.01M9 18h.01" /></svg>
+            <span>المشاريع</span>
+        </button>
+        <button onclick="showPage('expenses')" data-page="expenses">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+            <span>المصاريف</span>
+        </button>
+        <button onclick="showPage('attendance')" data-page="attendance">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /><path d="M9 16l2 2 4-4" /></svg>
+            <span>الدوام</span>
+        </button>
+        <button onclick="showPage('settings')" data-page="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+            <span>الإعدادات</span>
+        </button>
+    </nav>
+
+    <script>
+        // ===== التخزين =====
+        function save(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+        function load(key, defaultValue = []) {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : defaultValue;
+        }
+        function uuid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+        // ===== الوضع الليلي =====
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+            document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '☀️' : '🌙';
+        }
+
+        // ===== الشعار =====
+        function triggerLogoUpload() {
+            document.getElementById('logo-input').click();
+        }
+
+        // استبدل ربط onclick بـ addEventListener بعد DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // ... الكود القديم
+            const logoEl = document.getElementById('logo-container');
+            if (logoEl) logoEl.addEventListener('click', triggerLogoUpload);
+        });
+
+
+        function applyLogo(dataUrl) {
+            const img = document.getElementById('company-logo');
+            const placeholder = document.getElementById('logo-placeholder');
+            if (dataUrl) {
+                img.src = dataUrl;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else {
+                img.style.display = 'none';
+                placeholder.style.display = 'block';
+            }
+        }
+
+        function loadSavedLogo() {
+            const saved = localStorage.getItem('company_logo');
+            if (saved) applyLogo(saved);
+        }
+
+        // ===== اسم الشركة =====
+        function editCompanyName() {
+            const current = localStorage.getItem('company_name') || 'حسن عيد ';
+            const newName = prompt('اسم الشركة:', current);
+            if (newName && newName.trim()) {
+                localStorage.setItem('company_name', newName.trim());
+                document.getElementById('company-name').textContent = newName.trim();
+            }
+        }
+
+        function loadCompanyName() {
+            const saved = localStorage.getItem('company_name') || 'حسن عيد ';
+            document.getElementById('company-name').textContent = saved;
+        }
+
+        // ===== التنقل =====
+        function showPage(name) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + name).classList.remove('hidden');
+            document.querySelectorAll('.tabs button, .bottom-nav button').forEach(b => {
+                b.classList.toggle('active', b.dataset.page === name);
+            });
+            if (name === 'dashboard') renderDashboard();
+            if(name === 'settings') renderSettingsInfo();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        }
+
+        // ===== العمال =====
+        function renderWorkers() {
+            const workers = load('workers');
+            const list = document.getElementById('workers-list');
+            if (!workers.length) {
+                list.innerHTML = '<p class="empty">لا يوجد عمال بعد</p>';
+                return;
+            }
+            list.innerHTML = workers.map(w => `
+                    <div class="item">
+                      <div>
+                        <strong>${w.name}</strong>
+                        <small>${w.profession || '—'} · ${Number(w.rate).toLocaleString()} يومي</small>
+                      </div>
+                      <button onclick="deleteWorker('${w.id}')" class="del" title="حذف">🗑️</button>
+                    </div>
+                  `).join('');
+        }
+
+        function addWorker() {
+            const name = document.getElementById('w-name').value.trim();
+            const profession = document.getElementById('w-prof').value.trim();
+            const rate = parseFloat(document.getElementById('w-rate').value) || 0;
+            if (!name) { alert('أدخل اسم العامل'); return; }
+            if (rate <= 0) { alert('أدخل الأجر اليومي'); return; }
+            const workers = load('workers');
+            workers.push({ id: uuid(), name, profession, rate });
+            save('workers', workers);
+            document.getElementById('w-name').value = '';
+            document.getElementById('w-prof').value = '';
+            document.getElementById('w-rate').value = '';
+            renderWorkers();
+            renderAttendance();
+            renderDashboard();
+        }
+
+        function deleteWorker(id) {
+            if (!confirm('حذف العامل؟')) return;
+            const workers = load('workers').filter(w => w.id !== id);
+            save('workers', workers);
+            renderWorkers();
+            renderAttendance();
+            renderDashboard();
+        }
+
+        // ===== المشاريع =====
+        function renderProjects() {
+            const projects = load('projects');
+            const list = document.getElementById('projects-list');
+            if (!projects.length) {
+                list.innerHTML = '<p class="empty">لا يوجد مشاريع بعد</p>';
+                return;
+            }
+            list.innerHTML = projects.map(p => `
+                    <div class="item">
+                      <div>
+                        <strong>${p.name}</strong>
+                        <small>${p.client || '—'} · ${Number(p.amount).toLocaleString()} ل.س</small>
+                      </div>
+                      <button onclick="deleteProject('${p.id}')" class="del" title="حذف">🗑️</button>
+                    </div>
+                  `).join('');
+        }
+
+        function addProject() {
+            const name = document.getElementById('p-name').value.trim();
+            const client = document.getElementById('p-client').value.trim();
+            const amount = parseFloat(document.getElementById('p-amount').value) || 0;
+            if (!name) { alert('أدخل اسم المشروع'); return; }
+            const projects = load('projects');
+            projects.push({ id: uuid(), name, client, amount });
+            save('projects', projects);
+            document.getElementById('p-name').value = '';
+            document.getElementById('p-client').value = '';
+            document.getElementById('p-amount').value = '';
+            renderProjects();
+            fillProjectOptions();
+            fillAttendanceProjects();
+            renderDashboard();
+        }
+
+        function deleteProject(id) {
+            if (!confirm('حذف المشروع؟')) return;
+            const projects = load('projects').filter(p => p.id !== id);
+            save('projects', projects);
+            renderProjects();
+            fillProjectOptions();
+            fillAttendanceProjects();
+            renderDashboard();
+        }
+
+        // ===== المصاريف =====
+        function fillProjectOptions() {
+            const projects = load('projects');
+            const sel = document.getElementById('e-project');
+            const current = sel.value;
+            sel.innerHTML = '<option value="">اختر المشروع</option>' +
+                projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            if (current) sel.value = current;
+        }
+
+        function addExpense() {
+            const projectId = document.getElementById('e-project').value;
+            const category = document.getElementById('e-category').value;
+            const amount = parseFloat(document.getElementById('e-amount').value);
+            const date = document.getElementById('e-date').value;
+            const desc = document.getElementById('e-desc').value.trim();
+            if (!projectId) { alert('اختر المشروع'); return; }
+            if (!amount || amount <= 0) { alert('أدخل مبلغًا صحيحًا'); return; }
+            if (!date) { alert('اختر التاريخ'); return; }
+            const projects = load('projects');
+            const project = projects.find(p => p.id === projectId);
+            const expenses = load('expenses');
+            expenses.push({
+                id: uuid(),
+                projectId,
+                projectName: project ? project.name : '—',
+                category,
+                amount,
+                date,
+                desc,
+                createdAt: new Date().toISOString()
+            });
+            save('expenses', expenses);
+            document.getElementById('e-amount').value = '';
+            document.getElementById('e-desc').value = '';
+            renderExpenses();
+            renderDashboard();
+        }
+
+        function deleteExpense(id) {
+            if (!confirm('حذف المصروف؟')) return;
+            const expenses = load('expenses').filter(e => e.id !== id);
+            save('expenses', expenses);
+            renderExpenses();
+            renderDashboard();
+        }
+
+        function renderExpenses() {
+            const filterDate = document.getElementById('e-filter').value;
+            const allExpenses = load('expenses');
+            const filtered = filterDate ? allExpenses.filter(e => e.date === filterDate) : allExpenses;
+            filtered.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            const total = filtered.reduce((s, e) => s + Number(e.amount), 0);
+            document.getElementById('expenses-summary').innerHTML = `
+                    <div class="summary-box">
+                      <div><span>عدد</span><strong>${filtered.length}</strong></div>
+                      <div><span>الإجمالي</span><strong>${total.toLocaleString()}</strong></div>
+                    </div>
+                  `;
+            const list = document.getElementById('expenses-list');
+            if (!filtered.length) {
+                list.innerHTML = '<p class="empty">لا مصاريف في هذا التاريخ</p>';
+                return;
+            }
+            list.innerHTML = filtered.map(e => `
+                    <div class="item">
+                      <div>
+                        <strong>${Number(e.amount).toLocaleString()} ل.س</strong>
+                        <span class="badge">${e.category}</span>
+                        <small>${e.projectName}${e.desc ? ' · ' + e.desc : ''}</small>
+                      </div>
+                      <button onclick="deleteExpense('${e.id}')" class="del" title="حذف">🗑️</button>
+                    </div>
+                  `).join('');
+        }
+
+        // ===== الدوام =====
+        function fillAttendanceProjects() {
+            const projects = load('projects');
+            const sel = document.getElementById('a-project');
+            const current = sel.value;
+            sel.innerHTML = '<option value="">اختر المشروع</option>' +
+                projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            if (current) sel.value = current;
+        }
+
+        function calcWage(rate, status, overtime) {
+            const base = status === 'present' ? rate : status === 'half_day' ? rate / 2 : 0;
+            const otPay = (overtime || 0) * (rate / 8) * 1.5;
+            return base + otPay;
+        }
+
+        function setAttendance(workerId, status) {
+            const date = document.getElementById('a-date').value;
+            const projectId = document.getElementById('a-project').value;
+            if (!date) { alert('اختر التاريخ'); return; }
+            if (!projectId) { alert('اختر المشروع'); return; }
+            const workers = load('workers');
+            const worker = workers.find(w => w.id === workerId);
+            if (!worker) return;
+            const otInput = document.querySelector(`#att-${workerId} .ot-input`);
+            const overtime = otInput ? parseFloat(otInput.value) || 0 : 0;
+            const wage = calcWage(Number(worker.rate), status, overtime);
+            const records = load('attendance');
+            const existingIndex = records.findIndex(r =>
+                r.workerId === workerId && r.date === date && r.projectId === projectId
+            );
+            const newRecord = {
+                id: existingIndex >= 0 ? records[existingIndex].id : uuid(),
+                workerId, workerName: worker.name, projectId, date, status, overtime, wage,
+                updatedAt: new Date().toISOString()
+            };
+            if (existingIndex >= 0) records[existingIndex] = newRecord;
+            else records.push(newRecord);
+            save('attendance', records);
+            renderAttendance();
+            renderDashboard();
+        }
+
+        function updateOvertime(workerId) {
+            const records = load('attendance');
+            const date = document.getElementById('a-date').value;
+            const projectId = document.getElementById('a-project').value;
+            const rec = records.find(r => r.workerId === workerId && r.date === date && r.projectId === projectId);
+            if (rec) setAttendance(workerId, rec.status);
+        }
+
+        function clearAttendance(workerId) {
+            const date = document.getElementById('a-date').value;
+            const projectId = document.getElementById('a-project').value;
+            const records = load('attendance').filter(r =>
+                !(r.workerId === workerId && r.date === date && r.projectId === projectId)
+            );
+            save('attendance', records);
+            renderAttendance();
+            renderDashboard();
+        }
+
+        function renderAttendance() {
+            const dateEl = document.getElementById('a-date');
+            const projectEl = document.getElementById('a-project');
+            if (!dateEl || !projectEl) return;
+            const date = dateEl.value;
+            const projectId = projectEl.value;
+            const workers = load('workers');
+            const list = document.getElementById('attendance-list');
+            const summary = document.getElementById('attendance-summary');
+            if (!date) { list.innerHTML = '<p class="empty">اختر التاريخ أولًا</p>'; summary.innerHTML = ''; return; }
+            if (!projectId) { list.innerHTML = '<p class="empty">اختر المشروع أولًا</p>'; summary.innerHTML = ''; return; }
+            if (!workers.length) { list.innerHTML = '<p class="empty">لا يوجد عمال — أضفهم من صفحة العمال</p>'; summary.innerHTML = ''; return; }
+            const records = load('attendance').filter(r => r.date === date && r.projectId === projectId);
+            const recordMap = {};
+            records.forEach(r => { recordMap[r.workerId] = r; });
+            list.innerHTML = workers.map(w => {
+                const rec = recordMap[w.id];
+                const st = rec ? rec.status : '';
+                const ot = rec ? rec.overtime : 0;
+                return `
+                      <div class="att-row" id="att-${w.id}">
+                        <div class="att-info">
+                          <strong>${w.name}</strong>
+                          <small>${w.profession || '—'} · ${Number(w.rate).toLocaleString()} / يوم</small>
+                        </div>
+                        <div class="att-buttons">
+                          <button onclick="setAttendance('${w.id}','present')" class="att-btn ${st === 'present' ? 'active' : ''}">حاضر</button>
+                          <button onclick="setAttendance('${w.id}','half_day')" class="att-btn ${st === 'half_day' ? 'active' : ''}">نصف</button>
+                          <button onclick="setAttendance('${w.id}','absent')" class="att-btn ${st === 'absent' ? 'active' : ''}">غائب</button>
+                          ${st ? `<button onclick="clearAttendance('${w.id}')" class="att-btn clear">مسح</button>` : ''}
+                        </div>
+                        <div class="att-extra">
+                          <input type="number" class="ot-input" min="0" step="0.5" value="${ot}" placeholder="ساعات إضافية" onchange="updateOvertime('${w.id}')" />
+                          ${rec ? `<span class="wage">${Number(rec.wage).toLocaleString()} ل.س</span>` : ''}
+                        </div>
+                      </div>
+                    `;
+            }).join('');
+            const present = records.filter(r => r.status === 'present').length;
+            const half = records.filter(r => r.status === 'half_day').length;
+            const absent = records.filter(r => r.status === 'absent').length;
+            const totalWage = records.reduce((s, r) => s + Number(r.wage || 0), 0);
+            summary.innerHTML = `
+                    <div class="summary-box">
+                      <div><span>حاضر</span><strong>${present}</strong></div>
+                      <div><span>نصف</span><strong>${half}</strong></div>
+                      <div><span>غائب</span><strong>${absent}</strong></div>
+                      <div><span>أجور اليوم</span><strong>${totalWage.toLocaleString()}</strong></div>
+                    </div>
+                  `;
+        }
+
+        // ===== الرئيسية =====
+        function renderDashboard() {
+            const today = new Date().toISOString().slice(0, 10);
+            const now = new Date();
+            const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
+            const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().slice(0, 10);
+            const expenses = load('expenses');
+            const attendance = load('attendance');
+            const workers = load('workers');
+            const projects = load('projects');
+
+            const todayExp = expenses.filter(e => e.date === today);
+            const todayExpTotal = todayExp.reduce((s, e) => s + Number(e.amount), 0);
+            const todayAtt = attendance.filter(a => a.date === today);
+            const todayWages = todayAtt.reduce((s, a) => s + Number(a.wage || 0), 0);
+            const presentCount = todayAtt.filter(a => a.status === 'present').length;
+            const halfCount = todayAtt.filter(a => a.status === 'half_day').length;
+            const absentCount = todayAtt.filter(a => a.status === 'absent').length;
+
+            document.getElementById('today-kpi').innerHTML = `
+                    <div class="kpi-card"><span>مصاريف اليوم</span><strong>${todayExpTotal.toLocaleString()}</strong></div>
+                    <div class="kpi-card"><span>أجور اليوم</span><strong>${todayWages.toLocaleString()}</strong></div>
+                    <div class="kpi-card"><span>حاضر / نصف / غائب</span><strong>${presentCount}/${halfCount}/${absentCount}</strong></div>
+                    <div class="kpi-card"><span>إجمالي اليوم</span><strong>${(todayExpTotal + todayWages).toLocaleString()}</strong></div>
+                  `;
+
+            const monthExp = expenses.filter(e => e.date >= monthStart && e.date <= monthEnd);
+            const monthExpTotal = monthExp.reduce((s, e) => s + Number(e.amount), 0);
+            const monthAtt = attendance.filter(a => a.date >= monthStart && a.date <= monthEnd);
+            const monthWages = monthAtt.reduce((s, a) => s + Number(a.wage || 0), 0);
+
+            document.getElementById('month-kpi').innerHTML = `
+                    <div class="kpi-card"><span>مصاريف الشهر</span><strong>${monthExpTotal.toLocaleString()}</strong></div>
+                    <div class="kpi-card"><span>أجور الشهر</span><strong>${monthWages.toLocaleString()}</strong></div>
+                    <div class="kpi-card"><span>إجمالي التكاليف</span><strong>${(monthExpTotal + monthWages).toLocaleString()}</strong></div>
+                    <div class="kpi-card"><span>عدد العمال</span><strong>${workers.length}</strong></div>
+                  `;
+
+            const profitEl = document.getElementById('projects-profit');
+            if (!projects.length) {
+                profitEl.innerHTML = '<p class="empty">لا يوجد مشاريع</p>';
+                return;
+            }
+            profitEl.innerHTML = projects.map(p => {
+                const projExp = expenses.filter(e => e.projectId === p.id).reduce((s, e) => s + Number(e.amount), 0);
+                const projWages = attendance.filter(a => a.projectId === p.id).reduce((s, a) => s + Number(a.wage || 0), 0);
+                const totalCost = projExp + projWages;
+                const profit = Number(p.amount) - totalCost;
+                const profitClass = profit >= 0 ? 'positive' : 'negative';
+                return `
+                      <div class="project-profit">
+                        <div class="pp-head">
+                          <strong>${p.name}</strong>
+                          <span class="pp-profit ${profitClass}">${profit.toLocaleString()} ل.س</span>
+                        </div>
+                        <div class="pp-details">
+                          <small>العقد: ${Number(p.amount).toLocaleString()}</small>
+                          <small>مصاريف: ${projExp.toLocaleString()}</small>
+                          <small>أجور: ${projWages.toLocaleString()}</small>
+                        </div>
+                        <div class="pp-bar">
+                          <div class="pp-bar-fill ${profitClass}" style="width: ${p.amount > 0 ? Math.min(100, (totalCost / p.amount) * 100) : 0}%"></div>
+                        </div>
+                      </div>
+                    `;
+            }).join('');
+        }
+
+        // ===== التهيئة =====
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadSavedLogo();
+            loadCompanyName();
+
+            // اسم الشركة قابل للتعديل
+            const nameEl = document.getElementById('company-name');
+            if (nameEl) {
+                nameEl.title = 'اضغط لتعديل الاسم';
+                nameEl.addEventListener('click', editCompanyName);
+            }
+
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('e-date').value = today;
+            document.getElementById('e-filter').value = today;
+            document.getElementById('a-date').value = today;
+
+            renderWorkers();
+            renderProjects();
+            fillProjectOptions();
+            renderExpenses();
+            fillAttendanceProjects();
+            renderAttendance();
+            renderDashboard();
+            showPage('dashboard');
+
+            console.log('✅ التطبيق جاهز');
+        });
+
+        // ===== Service Worker =====
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((reg) => {
+                        console.log('✅ Service Worker مسجل:', reg.scope);
+                        reg.addEventListener('updatefound', () => {
+                            const newWorker = reg.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    if (confirm('يوجد تحديث جديد للتطبيق. تحديث الآن؟')) {
+                                        newWorker.postMessage({ type: 'SKIP_WAITING' });
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch((err) => console.error('❌ فشل تسجيل SW:', err));
+            });
+        }
+
+        // ===== تثبيت PWA =====
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallBanner();
+        });
+
+        function showInstallBanner() {
+            if (document.getElementById('install-banner')) return;
+            const banner = document.createElement('div');
+            banner.id = 'install-banner';
+            banner.innerHTML = `
+                    <div style="display:flex;align-items:center;gap:10px;padding:12px;background:#1e40af;color:#fff;border-radius:12px;margin:10px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+                      <span style="font-size:24px;">📱</span>
+                      <div style="flex:1;">
+                        <strong style="display:block;font-size:14px;">ثبّت التطبيق</strong>
+                        <small style="font-size:11px;opacity:0.9;">للوصول السريع بدون إنترنت</small>
+                      </div>
+                      <button onclick="installApp()" style="background:#fff;color:#1e40af;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">تثبيت</button>
+                      <button onclick="this.closest('#install-banner').remove()" style="background:transparent;color:#fff;border:none;font-size:18px;cursor:pointer;">✕</button>
+                    </div>
+                  `;
+            document.body.appendChild(banner);
+        }
+
+        window.installApp = async function () {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log('نتيجة التثبيت:', outcome);
+            deferredPrompt = null;
+            const banner = document.getElementById('install-banner');
+            if (banner) banner.remove();
+        };
+
+        window.addEventListener('appinstalled', () => {
+            console.log('✅ تم تثبيت التطبيق');
+            const banner = document.getElementById('install-banner');
+            if (banner) banner.remove();
+        });
+        // ===== تصدير CSV =====
+        function exportCSV(key) {
+            const data = load(key);
+            if (!data.length) {
+                alert('لا توجد بيانات لتصديرها');
+                return;
+            }
+
+            // أعمدة مختلفة حسب النوع
+            let headers = [];
+            let rows = [];
+
+            if (key === 'workers') {
+                headers = ['الاسم', 'المهنة', 'الأجر اليومي'];
+                rows = data.map(w => [w.name, w.profession || '', w.rate]);
+            } else if (key === 'projects') {
+                headers = ['اسم المشروع', 'العميل', 'قيمة العقد'];
+                rows = data.map(p => [p.name, p.client || '', p.amount]);
+            } else if (key === 'expenses') {
+                headers = ['المبلغ', 'التصنيف', 'المشروع', 'التاريخ', 'الوصف'];
+                rows = data.map(e => [e.amount, e.category, e.projectName, e.date, e.desc || '']);
+            } else if (key === 'attendance') {
+                headers = ['العامل', 'التاريخ', 'الحالة', 'ساعات إضافية', 'الأجر'];
+                const statusMap = { present: 'حاضر', half_day: 'نصف', absent: 'غائب' };
+                rows = data.map(a => [a.workerName, a.date, statusMap[a.status] || a.status, a.overtime, a.wage]);
+            }
+
+            // بناء CSV مع دعم UTF-8
+            const csv = [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            // BOM لدعم العربية في Excel
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${key}_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ===== نسخ احتياطي JSON =====
+        function backupAll() {
+            const backup = {
+                version: 1,
+                exported_at: new Date().toISOString(),
+                data: {
+                    workers: load('workers'),
+                    projects: load('projects'),
+                    expenses: load('expenses'),
+                    attendance: load('attendance'),
+                    company_name: localStorage.getItem('company_name'),
+                    company_logo: localStorage.getItem('company_logo'),
+                    theme: localStorage.getItem('theme')
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `taahodat_backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ===== استيراد نسخة احتياطية =====
+        function restoreBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!confirm('سيتم استبدال كل البيانات الحالية بالنسخة الاحتياطية. متابعة؟')) {
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const backup = JSON.parse(e.target.result);
+                    if (!backup.data) throw new Error('ملف غير صالح');
+
+                    if (backup.data.workers) save('workers', backup.data.workers);
+                    if (backup.data.projects) save('projects', backup.data.projects);
+                    if (backup.data.expenses) save('expenses', backup.data.expenses);
+                    if (backup.data.attendance) save('attendance', backup.data.attendance);
+                    if (backup.data.company_name) localStorage.setItem('company_name', backup.data.company_name);
+                    if (backup.data.company_logo) localStorage.setItem('company_logo', backup.data.company_logo);
+                    if (backup.data.theme) localStorage.setItem('theme', backup.data.theme);
+
+                    alert('✅ تم استيراد البيانات بنجاح');
+                    location.reload();
+                } catch (err) {
+                    alert('❌ ملف غير صالح: ' + err.message);
+                    console.error(err);
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // ===== مسح كل البيانات =====
+        function clearAllData() {
+            if (!confirm('⚠️ هل أنت متأكد؟ سيتم مسح كل البيانات نهائيًا!')) return;
+            if (!confirm('⚠️ تأكيد أخير: هل تريد مسح كل شيء؟')) return;
+
+            ['workers', 'projects', 'expenses', 'attendance', 'company_name', 'company_logo'].forEach(k => {
+                localStorage.removeItem(k);
+            });
+            alert('تم مسح كل البيانات');
+            location.reload();
+        }
+
+        // ===== معلومات الإعدادات =====
+        function renderSettingsInfo() {
+            document.getElementById('info-workers').textContent = load('workers').length;
+            document.getElementById('info-projects').textContent = load('projects').length;
+            document.getElementById('info-expenses').textContent = load('expenses').length;
+            document.getElementById('info-attendance').textContent = load('attendance').length;
+        }
+    </script>
+</body>
+</html>
