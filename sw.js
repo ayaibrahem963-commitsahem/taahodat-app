@@ -1,13 +1,13 @@
-const CACHE_NAME = 'taahodat-final-v99';
+const CACHE_NAME = 'taahodat-final-v1';
 
-// ไ฿สÝํ ศสฮาํไ วแีÝอษ วแัฦํำํษ ๆวแใแÝวส วแรำวำํษ ÝÞุ
+// รครรรรญ รรรร’รญรค รรกร•รรร รรกร‘รรญร“รญร รฆรรกรฃรกรรร รรกรร“รร“รญร รรร
 const ASSETS = [
     './',
     './index.html',
     './manifest.json'
 ];
 
-// วแสหศํส: สฮาํไ วแใแÝวส วแรำวำํษ
+// รรกรรรรญร: รรร’รญรค รรกรฃรกรรร รรกรร“รร“รญร
 self.addEventListener('install', (event) => {
     self.skipWaiting();
     event.waitUntil(
@@ -17,7 +17,7 @@ self.addEventListener('install', (event) => {
     );
 });
 
-// วแสไิํุ: อะÝ วแ฿วิ วแÞฯํใ
+// รรกรรคร”รญร: รรร รรกรรร” รรกรรรญรฃ
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) => {
@@ -32,13 +32,13 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// วแฬแศ: วำสัวสํฬํษ ยใไษ สสฬไศ ฮุร วแสอๆํแ
+// รรกรรกร: รร“รร‘รรรญรรญร รรฃรคร รรรรคร รรร รรกรรรฆรญรก
 self.addEventListener('fetch', (event) => {
-    // แว ไสฯฮแ ลแว Ýํ ุแศวส วแีÝอวส (navigate)
+    // รกร รครรรรก ร…รกร รรญ รรกรรร รรกร•รรรร (navigate)
     if (event.request.mode === 'navigate') {
         event.respondWith(
             fetch(event.request).catch(() => {
-                // ฺไฯ วไÞุวฺ วแลไสัไสก ไัฬฺ วแีÝอษ วแใฮาไษ
+                // รรคร รรครรรร รรกร…รครร‘รครยก รคร‘รร รรกร•รรร รรกรฃรร’รคร
                 return caches.match('./index.html');
             })
         );
